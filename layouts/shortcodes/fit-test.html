@@ -1,0 +1,12 @@
+{{/* Runs the registration preview's fit rule against fit-cases.json from this page's bundle (see docs/registration.md). */}}
+{{- $cases := .Page.Resources.GetMatch "fit-cases.json" -}}
+{{- if not $cases -}}{{- errorf "fit-test: fit-cases.json is missing next to %s" .Page.File.Path -}}{{- end -}}
+<script type="application/json" id="fit-cases">{{ $cases | transform.Unmarshal | jsonify | safeJS }}</script>
+<p id="fit-summary">Running…</p>
+<table class="table" id="fit-table">
+  <thead><tr><th>Case</th><th>Line</th><th>Text</th><th>Size</th><th>Fits</th><th>Width (py / js)</th><th>x</th><th>Baseline (py / js)</th><th>Result</th></tr></thead>
+  <tbody></tbody>
+</table>
+{{- with resources.Get "js/register/fit-test.js" | js.Build }}
+<script src="{{ .RelPermalink }}"></script>
+{{- end }}

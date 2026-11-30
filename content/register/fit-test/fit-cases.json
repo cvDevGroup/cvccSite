@@ -1,0 +1,500 @@
+{
+ "template": "2027 Business Card Demo",
+ "font": "arialbd.ttf",
+ "layers": [
+  {
+   "id": "layer-2027-name-line-1",
+   "x": 60,
+   "y": 230,
+   "width": 540,
+   "height": 120,
+   "fontSize": 100,
+   "minFontSize": 64,
+   "fontStep": 4,
+   "align": "left",
+   "valign": "middle",
+   "parts": [
+    {
+     "field": "prefix"
+    },
+    {
+     "field": "firstName",
+     "sep": " "
+    }
+   ]
+  },
+  {
+   "id": "layer-2027-name-line-2",
+   "x": 60,
+   "y": 350,
+   "width": 540,
+   "height": 90,
+   "fontSize": 72,
+   "minFontSize": 48,
+   "fontStep": 4,
+   "align": "left",
+   "valign": "middle",
+   "parts": [
+    {
+     "field": "lastName"
+    },
+    {
+     "field": "suffix",
+     "sep": ", "
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "short",
+   "values": {
+    "prefix": "",
+    "firstName": "Sam",
+    "lastName": "Lee",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Sam",
+     "size": 100,
+     "fits": true,
+     "width": 211.23,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Lee",
+     "size": 72,
+     "fits": true,
+     "width": 124.07,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "values": {
+    "prefix": "Dr.",
+    "firstName": "Priya",
+    "lastName": "Ramanathan",
+    "suffix": "PhD"
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Dr. Priya",
+     "size": 100,
+     "fits": true,
+     "width": 411.33,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Ramanathan, PhD",
+     "size": 60,
+     "fits": true,
+     "width": 513.43,
+     "x": 60,
+     "baseline": 415.5
+    }
+   ]
+  },
+  {
+   "id": "long",
+   "values": {
+    "prefix": "Rev. Dr.",
+    "firstName": "Maximiliana Josephine",
+    "lastName": "Vandenberg-Featherstonehaugh",
+    "suffix": "Jr., PhD"
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Rev. Dr. Maximiliana Josephine",
+     "size": 64,
+     "fits": false,
+     "width": 956.78,
+     "x": 60,
+     "baseline": 312.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Vandenberg-Featherstonehaugh, Jr., PhD",
+     "size": 48,
+     "fits": false,
+     "width": 946.8,
+     "x": 60,
+     "baseline": 411.5
+    }
+   ]
+  },
+  {
+   "id": "long-override",
+   "values": {
+    "prefix": "Rev.",
+    "firstName": "Max",
+    "lastName": "Vandenberg",
+    "suffix": "PhD"
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Rev. Max",
+     "size": 100,
+     "fits": true,
+     "width": 433.54,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Vandenberg, PhD",
+     "size": 64,
+     "fits": true,
+     "width": 533.41,
+     "x": 60,
+     "baseline": 417.0
+    }
+   ]
+  },
+  {
+   "id": "empty-prefix",
+   "values": {
+    "prefix": "",
+    "firstName": "Sam",
+    "lastName": "Lee",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Sam",
+     "size": 100,
+     "fits": true,
+     "width": 211.23,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Lee",
+     "size": 72,
+     "fits": true,
+     "width": 124.07,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "all-empty",
+   "values": {
+    "prefix": "",
+    "firstName": "",
+    "lastName": "",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "",
+     "size": null,
+     "fits": true,
+     "width": 0,
+     "x": null,
+     "baseline": null
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "",
+     "size": null,
+     "fits": true,
+     "width": 0,
+     "x": null,
+     "baseline": null
+    }
+   ]
+  },
+  {
+   "id": "smith-jr",
+   "values": {
+    "prefix": "",
+    "firstName": "John",
+    "lastName": "Smith",
+    "suffix": "Jr."
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "John",
+     "size": 100,
+     "fits": true,
+     "width": 238.87,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Smith, Jr.",
+     "size": 72,
+     "fits": true,
+     "width": 328.08,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "suffix-without-last-name",
+   "values": {
+    "prefix": "",
+    "firstName": "John",
+    "lastName": "",
+    "suffix": "Jr."
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "John",
+     "size": 100,
+     "fits": true,
+     "width": 238.87,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Jr.",
+     "size": 72,
+     "fits": true,
+     "width": 88.07,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "double-spaces",
+   "values": {
+    "prefix": "",
+    "firstName": "  Mary   Ann ",
+    "lastName": " Lee  ",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Mary Ann",
+     "size": 100,
+     "fits": true,
+     "width": 455.62,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Lee",
+     "size": 72,
+     "fits": true,
+     "width": 124.07,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "combining-accent",
+   "values": {
+    "prefix": "",
+    "firstName": "Rene\u0301e",
+    "lastName": "Zoe\u0308",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Ren\u00e9e",
+     "size": 100,
+     "fits": true,
+     "width": 300.15,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Zo\u00eb",
+     "size": 72,
+     "fits": true,
+     "width": 128.0,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "unsupported-character",
+   "values": {
+    "prefix": "",
+    "firstName": "\u738b",
+    "lastName": "Lee",
+    "suffix": ""
+   },
+   "unsupported": true,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "\u738b",
+     "size": 100,
+     "fits": true,
+     "width": 75.0,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Lee",
+     "size": 72,
+     "fits": true,
+     "width": 124.07,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "one-word-first-name",
+   "values": {
+    "prefix": "",
+    "firstName": "Prince",
+    "lastName": "",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Prince",
+     "size": 100,
+     "fits": true,
+     "width": 305.71,
+     "x": 60,
+     "baseline": 325.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "",
+     "size": null,
+     "fits": true,
+     "width": 0,
+     "x": null,
+     "baseline": null
+    }
+   ]
+  },
+  {
+   "id": "one-word-last-name",
+   "values": {
+    "prefix": "",
+    "firstName": "",
+    "lastName": "Prince",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "",
+     "size": null,
+     "fits": true,
+     "width": 0,
+     "x": null,
+     "baseline": null
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Prince",
+     "size": 72,
+     "fits": true,
+     "width": 220.11,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "lands-exactly-on-min",
+   "values": {
+    "prefix": "",
+    "firstName": "Wilhelmina Rose",
+    "lastName": "Lee",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Wilhelmina Rose",
+     "size": 64,
+     "fits": true,
+     "width": 512.09,
+     "x": 60,
+     "baseline": 312.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Lee",
+     "size": 72,
+     "fits": true,
+     "width": 124.07,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  },
+  {
+   "id": "one-step-above-min",
+   "values": {
+    "prefix": "",
+    "firstName": "Christopher Lee",
+    "lastName": "Lee",
+    "suffix": ""
+   },
+   "unsupported": false,
+   "expected": [
+    {
+     "layer": "layer-2027-name-line-1",
+     "text": "Christopher Lee",
+     "size": 68,
+     "fits": true,
+     "width": 521.42,
+     "x": 60,
+     "baseline": 314.0
+    },
+    {
+     "layer": "layer-2027-name-line-2",
+     "text": "Lee",
+     "size": 72,
+     "fits": true,
+     "width": 124.07,
+     "x": 60,
+     "baseline": 420.0
+    }
+   ]
+  }
+ ]
+}

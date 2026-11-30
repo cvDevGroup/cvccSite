@@ -1,0 +1,9 @@
+name,role,template,prints,prefix,firstName,lastName,suffix
+attendee-badge,Attendee,2027-attendee-badge-default,1,,,,
+attendee-card,Attendee,2027-business-card-demo,1,,,,
+speaker-badge,Speaker,2027-speaker-badge-default,1,,,,
+speaker-card,Speaker,2027-business-card-demo,1,,,,
+volunteer-badge,Volunteer,2027-volunteer-badge-default,1,,,,
+volunteer-card,Volunteer,2027-business-card-demo,1,,,,
+organizer-badge,Organizer,2027-organizer-badge-default,1,,,,
+organizer-card,Organizer,2027-business-card-demo,1,,,,

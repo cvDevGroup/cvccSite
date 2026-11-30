@@ -26,7 +26,9 @@ The current camp's content lives at the top of each section (`content/sessions/`
 
 4. **Bump the year.** Set `campYear` in `hugo.toml` to the new camp's year. It drives the "<year> Sessions" and "<year> Presenters" headings and the `{{< campYear >}}` shortcode.
 
-5. **Leave speakers where they are.** Speakers aren't archived by year (see [speakers.md](speakers.md)). Returning speakers just get named in the new year's sessions.
+5. **Registration badges.** Add `content/register/badges/<year>/` with one folder per category, so the sign-up form on `/register/` has badges for the new year (see [registration.md](registration.md)). Without it the page says registration isn't open yet.
+
+6. **Leave speakers where they are.** Speakers aren't archived by year (see [speakers.md](speakers.md)). Returning speakers just get named in the new year's sessions.
 
 ## Things That Don't Depend on Dates
 

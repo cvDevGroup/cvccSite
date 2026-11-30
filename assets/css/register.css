@@ -1,0 +1,34 @@
+/* Styles for the /register/ demo form and badge preview (loaded only by the register shortcode). */
+.register-demo-note { background: #fff6d6; border: 1px solid #e8d48a; padding: .5rem .8rem; margin: 0 0 1rem; border-radius: 4px; }
+.register-group { border: 0; padding: 0; margin: 0 0 1.2rem; }
+.register-group legend { font-weight: 700; font-size: 1.1rem; margin-bottom: .4rem; }
+.register-hint { color: #66758c; font-size: .9rem; margin: 0 0 .5rem; }
+.register-optional { font-weight: 400; color: #66758c; }
+.register-categories { display: flex; flex-wrap: wrap; gap: .5rem; }
+.register-category { border: 2px solid #c5d3e0; border-radius: 6px; padding: .4rem 1rem; cursor: pointer; background: #fff; }
+.register-category input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.register-category.active { background: lightblue; border-color: #3b4351; font-weight: 700; }
+.register-category:focus-within { outline: 3px solid #5755d9; outline-offset: 2px; }
+.register-name-grid { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr 1fr; gap: .6rem; align-items: start; }
+.register-name-grid .form-label { white-space: nowrap; }
+@media (max-width: 840px) { .register-name-grid { grid-template-columns: 1fr 1fr; } }
+.register .form-input[aria-invalid="true"] { border-color: #c62828; background: #fff5f5; }
+.register-overrides { border: 2px dashed #c62828; border-radius: 6px; padding: .6rem .8rem; }
+.register-messages { min-height: 2rem; }
+.register-warn { color: #b71c1c; font-weight: 600; margin: .3rem 0; }
+.register-ok { color: #1b5e20; font-weight: 600; margin: .3rem 0; }
+.register-note { color: #3b4351; margin: .3rem 0; }
+.register-submit-row { display: flex; align-items: center; gap: 1rem; margin-top: .5rem; }
+#register-submit[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.register-preview-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #66758c; margin: 0 0 .3rem; }
+.register-card-canvas { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); background: #111; }
+.register-badge-row { display: flex; gap: 1.2rem; margin-top: .8rem; align-items: flex-start; }
+.register-badge-canvas { width: 150px; height: auto; border-radius: 6px; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); background: #111; }
+.register-fit div { font-family: monospace; margin: .15rem 0; }
+.register-dialog { border: 0; border-radius: 8px; padding: 1.5rem; max-width: 900px; width: 90vw; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
+.register-dialog::backdrop { background: rgba(10, 14, 25, .55); }
+.register-dialog pre { background: #1e2329; color: #e6e6e6; padding: 1rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+.register-dialog-actions { display: flex; gap: .6rem; justify-content: flex-end; }
+.register-closed { font-size: 1.1rem; }
+.register .btn-primary, .register-dialog .btn-primary { color: #000; }
+.register .btn-primary:hover, .register-dialog .btn-primary:hover { color: #fff; }

@@ -1,0 +1,173 @@
+{{/* On-site registration form with a live badge preview (demo only; see docs/registration.md).
+     Reads category folders from the headless bundle content/register/badges/<campYear>/<category>/,
+     each holding category.json, badge-front.png and card-front.png rendered by BadgeGenerator,
+     plus the shared card template at badges/<campYear>/cards/<cardTemplate>/template.json. */}}
+{{- $year := site.Params.campYear -}}
+{{- $bundle := site.GetPage "/register/badges" -}}
+{{- if not $bundle -}}{{- errorf "register shortcode: content/register/badges/index.md is missing" -}}{{- end -}}
+
+{{- /* Trim the print bleed the same way BadgeGenerator sizes its canvas: int(bleedIn * dpi). */ -}}
+{{- $categories := slice -}}
+{{- range $bundle.Resources.Match (printf "%v/*/category.json" $year) -}}
+  {{- $dir := path.Dir .Name -}}
+  {{- $catFile := .Name -}}
+  {{- $parsed := try (transform.Unmarshal .) -}}
+  {{- with $parsed.Err -}}{{- errorf "register: content/register/badges/%s is not valid JSON: %s" $catFile . -}}{{- end -}}
+  {{- $cat := $parsed.Value -}}
+  {{- $id := path.Base $dir -}}
+  {{- if not $cat.cardTemplate -}}{{- errorf "register: %s has no cardTemplate" .Name -}}{{- end -}}
+
+  {{- $tplPath := printf "%v/cards/%s/template.json" $year $cat.cardTemplate -}}
+  {{- $tplRes := $bundle.Resources.GetMatch $tplPath -}}
+  {{- if not $tplRes -}}{{- errorf "register: %s names cardTemplate %q but content/register/badges/%s is missing" .Name $cat.cardTemplate $tplPath -}}{{- end -}}
+  {{- $tplParsed := try (transform.Unmarshal $tplRes) -}}
+  {{- with $tplParsed.Err -}}{{- errorf "register: content/register/badges/%s is not valid JSON: %s" $tplPath . -}}{{- end -}}
+  {{- $tpl := $tplParsed.Value -}}
+  {{- $cardLayers := $tpl.layers -}}
+  {{- with $tpl.sides -}}{{- $cardLayers = .front -}}{{- end -}}
+  {{- $cardBleed := int (math.Floor (mul $tpl.dimensions.bleedIn $tpl.dimensions.dpi)) -}}
+  {{- /* Badge templates are 4"x6" at 300 DPI with 0.125" bleed, like the card's DPI and bleed. */ -}}
+  {{- $badgeBleed := $cardBleed -}}
+
+  {{- $images := dict -}}
+  {{- range slice "badge" "card" -}}
+    {{- $file := printf "%s/%s-front.png" $dir . -}}
+    {{- $img := $bundle.Resources.GetMatch $file -}}
+    {{- if not $img -}}{{- errorf "register: missing content/register/badges/%s" $file -}}{{- end -}}
+    {{- $bleed := cond (eq . "card") $cardBleed $badgeBleed -}}
+    {{- $w := sub $img.Width (mul 2 $bleed) -}}
+    {{- $h := sub $img.Height (mul 2 $bleed) -}}
+    {{- $trimmed := $img.Crop (printf "%dx%d Center" $w $h) -}}
+    {{- $web := $trimmed.Resize (printf "%dx webp q85" (cond (eq . "card") $w 900)) -}}
+    {{- $images = merge $images (dict . (dict "url" $web.RelPermalink "w" $w "h" $h "bleed" $bleed)) -}}
+  {{- end -}}
+
+  {{- $categories = $categories | append (dict
+        "id" $id "label" $cat.label "role" $cat.role "order" ($cat.order | default 99)
+        "cardTemplate" $cat.cardTemplate "cardSlot" $cat.cardSlot
+        "badge" $images.badge "card" $images.card "cardLayers" $cardLayers) -}}
+{{- end -}}
+{{- $categories = sort $categories "order" -}}
+
+{{- $charset := dict -}}
+{{- with $bundle.Resources.GetMatch "charset.json" -}}{{- $charset = . | transform.Unmarshal -}}{{- end -}}
+
+{{- if not $categories -}}
+  {{- warnf "register: no category folders in content/register/badges/%v/ (campYear = %v)" $year $year -}}
+  <p class="register-closed">Registration for {{ $year }} is not open yet.</p>
+{{- else -}}
+{{- $css := resources.Get "css/register.css" -}}
+{{- if not $css -}}{{- errorf "register: assets/css/register.css is missing" -}}{{- end -}}
+{{- with $css | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}
+<script type="application/json" id="register-data">{{ dict "year" $year "charset" $charset.ranges "categories" $categories | jsonify | safeJS }}</script>
+
+<div class="register-demo-note" role="note">Demo: signing up here shows the badge you'd get, but nothing is sent or saved.</div>
+
+<form id="register-form" class="register" novalidate>
+  <div class="columns">
+    <div class="column col-6 col-md-12 register-fields">
+      <fieldset class="register-group">
+        <legend>I'm attending as</legend>
+        <div class="register-categories" id="register-categories"></div>
+      </fieldset>
+
+      <fieldset class="register-group">
+        <legend>Name on your badge</legend>
+        <p class="register-hint">Type it the way you want it printed. We'll show you the badge as you go.</p>
+        <div class="register-name-grid">
+          <div class="form-group" data-field="prefix" hidden>
+            <label class="form-label" for="reg-prefix">Title <span class="register-optional">(optional)</span></label>
+            <input class="form-input" id="reg-prefix" name="prefix" placeholder="Dr." autocomplete="honorific-prefix" maxlength="80">
+          </div>
+          <div class="form-group" data-field="firstName" hidden>
+            <label class="form-label" for="reg-firstName">First name</label>
+            <input class="form-input" id="reg-firstName" name="firstName" autocomplete="given-name" maxlength="80">
+          </div>
+          <div class="form-group" data-field="lastName" hidden>
+            <label class="form-label" for="reg-lastName">Last name</label>
+            <input class="form-input" id="reg-lastName" name="lastName" autocomplete="family-name" maxlength="80">
+          </div>
+          <div class="form-group" data-field="suffix" hidden>
+            <label class="form-label" for="reg-suffix">Suffix <span class="register-optional">(optional)</span></label>
+            <input class="form-input" id="reg-suffix" name="suffix" placeholder="PhD" autocomplete="honorific-suffix" maxlength="80">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="register-group register-overrides" id="register-overrides" hidden>
+        <legend>Short name for your badge</legend>
+        <p class="register-hint">Leave a box empty to keep what you typed above.</p>
+        <div class="register-name-grid">
+          <div class="form-group" data-field="prefix" hidden>
+            <label class="form-label" for="reg-o-prefix">Short title</label>
+            <input class="form-input" id="reg-o-prefix" name="o-prefix" autocomplete="off" maxlength="80">
+          </div>
+          <div class="form-group" data-field="firstName" hidden>
+            <label class="form-label" for="reg-o-firstName">Short first name</label>
+            <input class="form-input" id="reg-o-firstName" name="o-firstName" autocomplete="off" maxlength="80">
+          </div>
+          <div class="form-group" data-field="lastName" hidden>
+            <label class="form-label" for="reg-o-lastName">Short last name</label>
+            <input class="form-input" id="reg-o-lastName" name="o-lastName" autocomplete="off" maxlength="80">
+          </div>
+          <div class="form-group" data-field="suffix" hidden>
+            <label class="form-label" for="reg-o-suffix">Short suffix</label>
+            <input class="form-input" id="reg-o-suffix" name="o-suffix" autocomplete="off" maxlength="80">
+          </div>
+        </div>
+      </fieldset>
+
+      <div id="register-messages" class="register-messages" role="status" aria-live="polite"></div>
+
+      <div class="register-submit-row">
+        <button type="submit" class="btn btn-primary btn-lg" id="register-submit" aria-disabled="true" aria-describedby="register-submit-why">Sign up</button>
+        <span id="register-submit-why" class="register-hint"></span>
+      </div>
+    </div>
+
+    <div class="column col-6 col-md-12 register-preview">
+      <p class="register-preview-label" id="register-card-label">Your name card</p>
+      <canvas id="register-card" class="register-card-canvas" aria-hidden="true"></canvas>
+      <div class="register-badge-row">
+        <div>
+          <p class="register-preview-label">Full badge</p>
+          <canvas id="register-badge" class="register-badge-canvas" role="img" aria-label="Badge preview"></canvas>
+        </div>
+        <div class="register-fit" aria-hidden="true">
+          <p class="register-preview-label">Fit check</p>
+          <div id="register-fit"></div>
+          <p class="register-hint">Example sky: every printed badge gets its own random starfield.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<dialog id="register-dialog" class="register-dialog" aria-labelledby="register-dialog-title">
+  <h2 id="register-dialog-title">You're signed up (demo)</h2>
+  <p>This is a demo: nothing was sent or saved. Here is the row BadgeGenerator would print your badge from:</p>
+  <pre id="register-row"></pre>
+  <div class="register-dialog-actions">
+    <button type="button" class="btn" id="register-copy">Copy row</button>
+    <button type="button" class="btn btn-primary" id="register-close">Close</button>
+  </div>
+</dialog>
+
+<noscript><p class="register-closed">The registration form needs JavaScript.</p></noscript>
+
+{{- $js := resources.Get "js/register/register.js" -}}
+{{- if not $js -}}{{- errorf "register: assets/js/register/register.js is missing" -}}{{- end -}}
+{{- with $js -}}
+  {{- if eq hugo.Environment "development" -}}
+    {{- with . | js.Build }}
+<script src="{{ .RelPermalink }}"></script>
+    {{- end -}}
+  {{- else -}}
+    {{- with . | js.Build (dict "minify" true) | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- end -}}

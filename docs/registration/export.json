@@ -1,0 +1,8 @@
+{
+  "template_dir": "../BadgeGenerator/templates",
+  "csv_path": "docs/registration/export.csv",
+  "output_dir": "../BadgeGenerator/output/site-export",
+  "random_seed": 2027,
+  "starmap_path_dark": "../BadgeGenerator/output/starmap-2027-demo.png",
+  "starmap_path_light": "../BadgeGenerator/output/starmap-2027-demo_light.png"
+}

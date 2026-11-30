@@ -1,0 +1,13 @@
+{
+  "label": "Attendee",
+  "role": "Attendee",
+  "order": 1,
+  "cardTemplate": "2027-business-card-demo",
+  "badgeTemplate": "2027-attendee-badge-default",
+  "cardSlot": {
+    "x": 85,
+    "y": 1154,
+    "width": 1125,
+    "height": 675
+  }
+}

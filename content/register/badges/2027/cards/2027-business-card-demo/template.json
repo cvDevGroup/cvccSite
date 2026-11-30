@@ -1,0 +1,395 @@
+{
+  "name": "2027 Business Card Demo",
+  "group": "2027",
+  "badgeType": "business-card",
+  "dimensions": {
+    "widthIn": 3.5,
+    "heightIn": 2,
+    "dpi": 300,
+    "bleedIn": 0.125
+  },
+  "sides": {
+    "front": [
+      {
+        "id": "layer-1773076860271-839",
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "width": 1125,
+        "height": 675,
+        "z": 0,
+        "color": "#141414",
+        "opacity": 1,
+        "radiusTL": 0,
+        "radiusTR": 0,
+        "radiusBR": 0,
+        "radiusBL": 0,
+        "gradientEnabled": true,
+        "gradientStops": [
+          "#3c3939",
+          "#141414",
+          "#141414"
+        ],
+        "gradientAngle": -135
+      },
+      {
+        "id": "layer-1773076953170-261",
+        "type": "starmap",
+        "x": 0,
+        "y": 0,
+        "width": 1125,
+        "height": 675,
+        "z": 8,
+        "opacity": 1,
+        "blendMode": "screen",
+        "backgroundMode": "dark",
+        "showCoords": true,
+        "coordsColor": "#aaaaaa",
+        "coordsFontSize": 28,
+        "coordsFamily": "Arial",
+        "coordsOffsetX": 0,
+        "coordsPosition": "top-right",
+        "clipShape": {
+          "enabled": true,
+          "shape": "hexagon",
+          "width": 758,
+          "height": 641,
+          "y": -42,
+          "radius": 70,
+          "x": 649
+        }
+      },
+      {
+        "id": "layer-1773083839290-232",
+        "type": "rect",
+        "x": 702,
+        "y": 2,
+        "width": 432,
+        "height": 641,
+        "z": 6,
+        "color": "#000000",
+        "opacity": 1,
+        "radiusTL": 0,
+        "radiusTR": 0,
+        "radiusBR": 0,
+        "radiusBL": 0,
+        "gradientEnabled": true,
+        "gradientStops": [
+          "#3c3939",
+          "#141414",
+          "#141414"
+        ],
+        "gradientAngle": -135,
+        "clipShape": {
+          "enabled": true,
+          "shape": "hexagon",
+          "width": 758,
+          "x": 649,
+          "y": -42,
+          "height": 641,
+          "radius": 70
+        },
+        "gradientWeights": []
+      },
+      {
+        "id": "layer-1773084037471-944",
+        "type": "rect",
+        "x": 700,
+        "y": 0,
+        "width": 650,
+        "height": 550,
+        "z": 7,
+        "color": "#1c1635",
+        "opacity": 1,
+        "radiusTL": 0,
+        "radiusTR": 0,
+        "radiusBR": 0,
+        "radiusBL": 0,
+        "gradientEnabled": true,
+        "gradientStops": [
+          "#7c60e2",
+          "#a160e2",
+          "#570ba2"
+        ],
+        "gradientAngle": -135,
+        "clipShape": {
+          "enabled": true,
+          "shape": "hexagon",
+          "x": 700,
+          "width": 650,
+          "height": 550,
+          "radius": 70
+        }
+      },
+      {
+        "id": "layer-1773086303631-161",
+        "type": "fog",
+        "x": 0,
+        "y": 0,
+        "width": 1125,
+        "height": 675,
+        "z": 2,
+        "color": "#ffffff",
+        "opacity": 0.25,
+        "spread": 1,
+        "octaves": 3,
+        "scale": 0.05,
+        "persistence": 0.45
+      },
+      {
+        "id": "layer-1773087072614-915",
+        "type": "rect",
+        "x": 622,
+        "y": 24,
+        "width": 500,
+        "height": 423,
+        "z": 4,
+        "color": "#f5992f",
+        "opacity": 1,
+        "radiusTL": 0,
+        "radiusTR": 0,
+        "radiusBR": 0,
+        "radiusBL": 0,
+        "gradientEnabled": true,
+        "gradientStops": [
+          "#cc6e29",
+          "#ff8229",
+          "#ffdba8"
+        ],
+        "gradientAngle": 0,
+        "clipShape": {
+          "enabled": true,
+          "shape": "rectangle",
+          "radius": 70,
+          "width": 500,
+          "height": 423,
+          "x": 622,
+          "y": 24
+        },
+        "gradientWeights": [
+          0,
+          52,
+          0
+        ]
+      },
+      {
+        "id": "layer-1773087218295-919",
+        "type": "rect",
+        "x": 624,
+        "y": 157,
+        "width": 800,
+        "height": 450,
+        "z": 5,
+        "color": "#238d8b",
+        "opacity": 1,
+        "radiusTL": 0,
+        "radiusTR": 0,
+        "radiusBR": 0,
+        "radiusBL": 0,
+        "gradientEnabled": true,
+        "gradientStops": [
+          "#134049",
+          "#238d8b",
+          "#238d8b"
+        ],
+        "gradientAngle": 0,
+        "clipShape": {
+          "enabled": true,
+          "radius": 70,
+          "width": 800,
+          "height": 450,
+          "x": 624,
+          "y": 157,
+          "shape": "circle"
+        },
+        "gradientWeights": [
+          0,
+          52,
+          0
+        ]
+      },
+      {
+        "id": "layer-1773094895836-274",
+        "type": "image",
+        "x": 54,
+        "y": 59,
+        "width": 150,
+        "height": 150,
+        "z": 11,
+        "src": "assets/CVCC_round_01.png"
+      },
+      {
+        "id": "layer-1773094944449-122",
+        "type": "csv",
+        "x": 60,
+        "y": 460,
+        "width": 540,
+        "height": 80,
+        "z": 10,
+        "field": "role",
+        "fontSize": 60,
+        "fontWeight": "bold",
+        "fontFamily": "Arial",
+        "color": "#ffffff",
+        "align": "left",
+        "pathType": "line",
+        "arcRadius": 600,
+        "arcSide": "top"
+      },
+      {
+        "id": "layer-1773116143150-334",
+        "type": "rect",
+        "x": 0,
+        "y": 129,
+        "width": 900,
+        "height": 400,
+        "z": 3,
+        "color": "#000000",
+        "opacity": 0.4,
+        "radiusTL": 0,
+        "radiusTR": 0,
+        "radiusBR": 0,
+        "radiusBL": 0,
+        "gradientEnabled": true,
+        "gradientStops": [
+          "#00eeff",
+          "#8308e7"
+        ],
+        "gradientAngle": 0
+      },
+      {
+        "id": "layer-2027-name-line-1",
+        "name": "Name line 1",
+        "type": "csv",
+        "fontWeight": "bold",
+        "fontFamily": "Arial",
+        "color": "#ffffff",
+        "align": "left",
+        "valign": "middle",
+        "pathType": "line",
+        "fontStep": 4,
+        "x": 60,
+        "y": 230,
+        "width": 540,
+        "height": 120,
+        "z": 20,
+        "fontSize": 100,
+        "minFontSize": 64,
+        "parts": [
+          {
+            "field": "prefix"
+          },
+          {
+            "field": "firstName",
+            "sep": " "
+          }
+        ]
+      },
+      {
+        "id": "layer-2027-name-line-2",
+        "name": "Name line 2",
+        "type": "csv",
+        "fontWeight": "bold",
+        "fontFamily": "Arial",
+        "color": "#ffffff",
+        "align": "left",
+        "valign": "middle",
+        "pathType": "line",
+        "fontStep": 4,
+        "x": 60,
+        "y": 350,
+        "width": 540,
+        "height": 90,
+        "z": 21,
+        "fontSize": 72,
+        "minFontSize": 48,
+        "parts": [
+          {
+            "field": "lastName"
+          },
+          {
+            "field": "suffix",
+            "sep": ", "
+          }
+        ]
+      }
+    ],
+    "back": [
+      {
+        "id": "layer-1773116423200-779",
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "width": 1125,
+        "height": 675,
+        "z": 0,
+        "color": "#141414",
+        "opacity": 1,
+        "radiusTL": 0,
+        "radiusTR": 0,
+        "radiusBR": 0,
+        "radiusBL": 0,
+        "gradientEnabled": true,
+        "gradientStops": [
+          "#000000",
+          "#000000",
+          "#3c3939"
+        ],
+        "gradientAngle": 45
+      },
+      {
+        "id": "layer-1773116423200-221",
+        "type": "fog",
+        "x": 0,
+        "y": 0,
+        "width": 1125,
+        "height": 675,
+        "z": 2,
+        "color": "#ffffff",
+        "opacity": 0.25,
+        "spread": 1,
+        "octaves": 3,
+        "scale": 0.05,
+        "persistence": 0.45
+      },
+      {
+        "id": "layer-1773116423200-784",
+        "type": "rect",
+        "x": 250,
+        "y": 129,
+        "width": 900,
+        "height": 400,
+        "z": 4,
+        "color": "#000000",
+        "opacity": 0.4,
+        "radiusTL": 0,
+        "radiusTR": 0,
+        "radiusBR": 0,
+        "radiusBL": 0,
+        "gradientEnabled": true,
+        "gradientStops": [
+          "#00eeff",
+          "#8308e7"
+        ],
+        "gradientAngle": 0,
+        "mirror": "horizontal"
+      },
+      {
+        "id": "layer-1773116702418-145",
+        "type": "starmap",
+        "x": 0,
+        "y": 0,
+        "width": 1125,
+        "height": 675,
+        "z": 3,
+        "opacity": 1,
+        "blendMode": "screen",
+        "backgroundMode": "dark",
+        "showCoords": true,
+        "coordsColor": "#aaaaaa",
+        "coordsFontSize": 28,
+        "coordsFamily": "Arial"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "label": "Speaker",
+  "role": "Speaker",
+  "order": 2,
+  "cardTemplate": "2027-business-card-demo",
+  "badgeTemplate": "2027-speaker-badge-default",
+  "cardSlot": {
+    "x": 85,
+    "y": 1154,
+    "width": 1125,
+    "height": 675
+  }
+}
